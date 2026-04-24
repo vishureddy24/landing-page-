@@ -79,6 +79,10 @@ h3 {
     text-decoration: none;
 }
 
+.btn:hover {
+    transform: scale(1.05);
+}
+
 .btn-primary {
     background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
     color: var(--white);
@@ -108,7 +112,7 @@ h3 {
 
 /* Hero Section */
 .hero {
-    min-height: 100vh;
+    min-height: 80vh;
     background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
     color: var(--white);
     position: relative;
@@ -228,7 +232,8 @@ h3 {
 .hero-stats {
     display: flex;
     justify-content: center;
-    gap: 48px;
+    gap: 60px;
+    margin-top: 40px;
     flex-wrap: wrap;
 }
 
@@ -238,7 +243,7 @@ h3 {
 
 .stat-number {
     display: block;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--white);
     line-height: 1;
@@ -249,6 +254,7 @@ h3 {
     color: var(--gray-400);
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    opacity: 0.7;
 }
 
 /* Features Section */
@@ -286,8 +292,20 @@ h3 {
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .feature-card {
@@ -299,8 +317,8 @@ h3 {
 }
 
 .feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     border-color: var(--primary-light);
 }
 
@@ -435,6 +453,18 @@ h3 {
 }
 
 @media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
     .mobile-menu-btn {
         display: flex;
     }
@@ -465,7 +495,7 @@ h3 {
     }
     
     .hero-stats {
-        gap: 24px;
+        gap: 32px;
     }
     
     .stat-number {
